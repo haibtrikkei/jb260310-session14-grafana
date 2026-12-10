@@ -240,6 +240,7 @@ services:
         condition: service_healthy
     networks:
       - microservices-net
+
   prometheus:
     image: prom/prometheus:latest
     container_name: prometheus
@@ -264,12 +265,27 @@ services:
     networks:
       - microservices-net
 
+  # --- THÊM GRAFANA TẠI ĐÂY ---
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin # Bạn có thể đổi mật khẩu tại đây
+    volumes:
+      - grafana_data:/var/lib/grafana
+
+
 volumes:
   user_db_data:
   product_db_data:
   order_db_data:
   redis_data:
   prometheus_data:
+  grafana_data:
 
 networks:
   microservices-net:
